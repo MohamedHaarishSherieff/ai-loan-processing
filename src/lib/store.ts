@@ -1,26 +1,52 @@
 import { promises as fs } from "fs";
+import os from "os";
 import path from "path";
 import { LoanApplication, LoanStoreData, NotificationEmail } from "@/types/loan";
 import { INITIAL_SEED_DATA } from "./seed-data";
 
-const DATA_DIR = path.join(process.cwd(), "data");
-const DATA_FILE = path.join(DATA_DIR, "applications.json");
+const WORKSPACE_DATA_DIR = path.join(process.cwd(), "data");
+const WORKSPACE_DATA_FILE = path.join(WORKSPACE_DATA_DIR, "applications.json");
+const TMP_DATA_DIR = path.join(os.tmpdir(), "finflow-ai-data");
+const TMP_DATA_FILE = path.join(TMP_DATA_DIR, "applications.json");
 
+let activeDataFile = WORKSPACE_DATA_FILE;
 let writeQueue: Promise<unknown> = Promise.resolve();
 
-async function ensureStoreFile(): Promise<LoanStoreData> {
-  await fs.mkdir(DATA_DIR, { recursive: true });
+async function tryWriteFile(filePath: string, content: string): Promise<boolean> {
   try {
-    const raw = await fs.readFile(DATA_FILE, "utf-8");
-    const parsed = JSON.parse(raw) as LoanStoreData;
-    if (Array.isArray(parsed?.applications) && Array.isArray(parsed?.notifications)) {
-      return parsed;
+    await fs.mkdir(path.dirname(filePath), { recursive: true });
+    await fs.writeFile(filePath, content, "utf-8");
+    return true;
+  } catch (err) {
+    const code = (err as NodeJS.ErrnoException)?.code;
+    if (code === "EROFS" || code === "EACCES" || code === "EPERM") {
+      return false;
     }
-  } catch {
-    // File missing or invalid -> write seed data
+    throw err;
+  }
+}
+
+async function ensureStoreFile(): Promise<LoanStoreData> {
+  for (const candidate of [activeDataFile, WORKSPACE_DATA_FILE, TMP_DATA_FILE]) {
+    try {
+      const raw = await fs.readFile(candidate, "utf-8");
+      const parsed = JSON.parse(raw) as LoanStoreData;
+      if (Array.isArray(parsed?.applications) && Array.isArray(parsed?.notifications)) {
+        activeDataFile = candidate;
+        return parsed;
+      }
+    } catch {
+      // Try next candidate
+    }
   }
 
-  await fs.writeFile(DATA_FILE, JSON.stringify(INITIAL_SEED_DATA, null, 2), "utf-8");
+  const serialized = JSON.stringify(INITIAL_SEED_DATA, null, 2);
+  if (await tryWriteFile(WORKSPACE_DATA_FILE, serialized)) {
+    activeDataFile = WORKSPACE_DATA_FILE;
+  } else {
+    await tryWriteFile(TMP_DATA_FILE, serialized);
+    activeDataFile = TMP_DATA_FILE;
+  }
   return INITIAL_SEED_DATA;
 }
 
@@ -30,8 +56,12 @@ export async function readStore(): Promise<LoanStoreData> {
 
 export async function writeStore(data: LoanStoreData): Promise<void> {
   writeQueue = writeQueue.then(async () => {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.writeFile(DATA_FILE, JSON.stringify(data, null, 2), "utf-8");
+    const serialized = JSON.stringify(data, null, 2);
+    if (!(await tryWriteFile(activeDataFile, serialized))) {
+      await fs.mkdir(TMP_DATA_DIR, { recursive: true });
+      await fs.writeFile(TMP_DATA_FILE, serialized, "utf-8");
+      activeDataFile = TMP_DATA_FILE;
+    }
   });
   await writeQueue;
 }

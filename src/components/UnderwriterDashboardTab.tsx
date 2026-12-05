@@ -197,11 +197,11 @@ export function UnderwriterDashboardTab({
                 type="button"
                 onClick={handleReset}
                 disabled={resetting}
-                title="Reset data/applications.json back to 5 seeded demo records"
+                title="Restore data/applications.json to the initial seeded records"
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-medium text-slate-600 hover:bg-slate-50"
               >
                 <RotateCcw className={`h-3 w-3 ${resetting ? "animate-spin" : ""}`} />
-                Reset Demo Data
+                Reset Seed Data
               </button>
             </div>
 

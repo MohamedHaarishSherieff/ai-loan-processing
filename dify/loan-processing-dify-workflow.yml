@@ -1,5 +1,5 @@
 app:
-  description: "End-to-End 7-Stage AI-Powered Loan Application Processing Pipeline (Zero-Cost Google Gemini + Local Credit Bureau + Human-in-the-Loop Underwriter Approval)"
+  description: "End-to-End 7-Stage AI-Powered Loan Application Processing Pipeline (Google Gemini + Credit Bureau API + Human-in-the-Loop Underwriter Approval)"
   icon: "🏦"
   icon_background: "#E0F2FE"
   mode: workflow
@@ -350,7 +350,7 @@ workflow:
         data:
           type: http-request
           title: "4. Credit Data Retrieval (HTTP)"
-          desc: "Calls free internal /api/credit-bureau endpoint using extracted PAN/ID."
+          desc: "Queries internal /api/credit-bureau endpoint using extracted PAN/ID."
           selected: false
           method: "get"
           url: "{{#env.CREDIT_BUREAU_BASE_URL#}}/api/credit-bureau?id={{#node_code_kyc.id_number#}}"

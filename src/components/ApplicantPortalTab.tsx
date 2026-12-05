@@ -113,26 +113,26 @@ export function ApplicantPortalTab({
 
   return (
     <div className="space-y-6">
-      {/* 1-Click Demo Presets */}
+      {/* Sample Applicant Profiles */}
       <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900">
               <Zap className="h-4 w-4 text-amber-500" />
-              1-Click Load Sample Applicant (Live Viva Demo Presets)
+              Sample Applicant Profiles
             </h2>
             <p className="text-xs text-slate-500">
-              Populate realistic Indian retail KYC & financial documents instantly to test every
-              branch of the 7-stage pipeline.
+              Pre-load realistic Indian retail KYC & financial profiles to exercise every branch of
+              the 7-stage underwriting pipeline.
             </p>
           </div>
           <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
             Execution Mode:{" "}
             <strong className="text-slate-900">
               {activeMode === "offline"
-                ? "₹0 Offline Demo Mode"
+                ? "Deterministic Engine"
                 : activeMode === "gemini"
-                ? "Live Gemini Free Tier"
+                ? "Live Gemini API"
                 : "Local Ollama"}
             </strong>
           </span>

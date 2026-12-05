@@ -25,7 +25,7 @@ export function OutboxDrawer({ open, onClose, notifications }: OutboxDrawerProps
                 Sent Notifications / Outbox ({notifications.length})
               </h2>
               <p className="text-xs text-slate-500">
-                Stage 7 Applicant Decision Emails (Zero-Cost Local Delivery Simulator)
+                Stage 7 Automated Applicant Decision Dispatch
               </p>
             </div>
           </div>

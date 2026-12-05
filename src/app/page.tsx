@@ -87,7 +87,7 @@ export default function HomePage() {
 
     setActiveMode("offline");
     setModeNotice(
-      "No GEMINI_API_KEY found in .env (and local Ollama not running). Running cleanly in ₹0 Offline Demo Mode — add a free Google AI Studio key in .env.local to enable Live Gemini Free API."
+      "GEMINI_API_KEY is not configured in .env.local (and local Ollama is offline). Using the Deterministic Engine — add GEMINI_API_KEY in .env.local to enable Live AI Engine inference."
     );
   }
 
@@ -144,9 +144,6 @@ export default function HomePage() {
                 <h1 className="text-base font-extrabold tracking-tight text-slate-900">
                   FinFlow AI
                 </h1>
-                <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700 ring-1 ring-emerald-200">
-                  ₹0 FREE STACK
-                </span>
               </div>
               <p className="text-[11px] text-slate-500">
                 7-Stage AI Loan Processing & Dify HITL Blueprint
@@ -156,7 +153,7 @@ export default function HomePage() {
 
           {/* Right Controls: Offline/Live Toggle + Outbox */}
           <div className="flex flex-wrap items-center gap-2.5">
-            {/* ₹0 Offline Demo Mode / Live Free API Toggle */}
+            {/* Deterministic Engine / Live AI Engine Toggle */}
             <div className="flex items-center rounded-xl border border-slate-200 bg-slate-100 p-1">
               <button
                 type="button"
@@ -168,7 +165,7 @@ export default function HomePage() {
                 }`}
               >
                 <WifiOff className="h-3.5 w-3.5 text-emerald-600" />
-                ₹0 Offline Demo Mode
+                Deterministic Engine
               </button>
               <button
                 type="button"
@@ -180,7 +177,7 @@ export default function HomePage() {
                 }`}
               >
                 <Sparkles className="h-3.5 w-3.5" />
-                Live Free API
+                Live AI Engine
                 {config?.has_gemini_key ? " (Gemini)" : config?.ollama_reachable ? " (Ollama)" : ""}
               </button>
             </div>
@@ -246,7 +243,7 @@ export default function HomePage() {
               active={activeTab === "dify"}
               onClick={() => setActiveTab("dify")}
               icon={Workflow}
-              label="4. Dify Studio Blueprint & ₹0 Setup"
+              label="4. Dify Studio Blueprint & Setup"
             />
           </nav>
         </div>

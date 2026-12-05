@@ -53,10 +53,10 @@ export function DifyBlueprintTab() {
         <div className="max-w-2xl space-y-1.5">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 px-3 py-0.5 text-xs font-semibold text-blue-800">
             <FileCode2 className="h-3.5 w-3.5" />
-            Import-Ready Dify DSL v0.5.0 · 100% Free Stack
+            Dify Workflow DSL v0.5.0
           </div>
           <h2 className="text-xl font-bold text-slate-900">
-            Dify Studio Blueprint & ₹0 Setup Guide
+            Dify Studio Blueprint & Deployment Guide
           </h2>
           <p className="text-xs leading-relaxed text-slate-600">
             Download the import-ready <code className="rounded bg-white px-1.5 py-0.5 font-mono">loan-processing-dify-workflow.yml</code>{" "}
@@ -164,7 +164,7 @@ export function DifyBlueprintTab() {
           <div>
             <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900">
               <Terminal className="h-4 w-4 text-emerald-600" />
-              Stage 4 Credit Bureau HTTP Request Tester (Free Internal Endpoint)
+              Stage 4 Credit Bureau API Endpoint Tester
             </h3>
             <p className="text-xs text-slate-500">
               Test <code className="rounded bg-slate-100 px-1 py-0.5">GET /api/credit-bureau?id=PAN</code>{" "}
@@ -226,20 +226,20 @@ export function DifyBlueprintTab() {
         onCopy={handleCopy}
       />
 
-      {/* Step-by-Step ₹0 Setup Guide */}
+      {/* Deployment & Integration Guide */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <h3 className="mb-4 flex items-center gap-2 text-base font-bold text-slate-900">
           <BookOpen className="h-5 w-5 text-blue-600" />
-          Step-by-Step ₹0 Setup Guide (Zero Credit Card, Zero Cloud DB Cost)
+          Deployment & Dify Integration Guide
         </h3>
         <div className="grid gap-4 md:grid-cols-3">
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="mb-1 text-xs font-bold uppercase tracking-wider text-blue-700">
-              Step 1 · Free Gemini API Key (₹0)
+              Step 1 · Configure Gemini API Key
             </div>
             <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-700">
               <li>
-                Open{" "}
+                Generate an API key in{" "}
                 <a
                   href="https://aistudio.google.com/app/apikey"
                   target="_blank"
@@ -247,40 +247,40 @@ export function DifyBlueprintTab() {
                   className="inline-flex items-center gap-0.5 font-semibold text-blue-600 underline"
                 >
                   Google AI Studio <ExternalLink className="h-3 w-3" />
-                </a>{" "}
-                with a normal Gmail account (no billing card needed).
+                </a>
+                .
               </li>
-              <li>Click &quot;Create API Key&quot; and copy it.</li>
+              <li>Copy the key into your environment configuration.</li>
               <li>
-                Paste into <code className="rounded bg-white px-1">.env.local</code> as{" "}
-                <code className="rounded bg-white px-1">GEMINI_API_KEY=...</code> and restart{" "}
+                Set <code className="rounded bg-white px-1">GEMINI_API_KEY=...</code> in{" "}
+                <code className="rounded bg-white px-1">.env.local</code> and restart{" "}
                 <code className="rounded bg-white px-1">npm run dev</code>.
               </li>
               <li>
-                Flip the top navbar toggle from <strong>Offline Demo Mode</strong> to{" "}
-                <strong>Live Free API</strong>.
+                Switch the top navbar toggle from <strong>Deterministic Engine</strong> to{" "}
+                <strong>Live AI Engine</strong>.
               </li>
             </ol>
           </div>
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="mb-1 text-xs font-bold uppercase tracking-wider text-emerald-700">
-              Step 2 · Import DSL into Dify (₹0)
+              Step 2 · Import DSL into Dify Studio
             </div>
             <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-700">
               <li>
-                Click <strong>Download loan-processing-dify-workflow.yml</strong> above (also saved
-                at <code className="rounded bg-white px-1">dify/loan-processing-dify-workflow.yml</code>).
+                Download <strong>loan-processing-dify-workflow.yml</strong> above (also available at{" "}
+                <code className="rounded bg-white px-1">dify/loan-processing-dify-workflow.yml</code>).
               </li>
               <li>
-                Open Dify Cloud Sandbox (free tier) or local Docker Dify (
+                Open Dify Cloud or your self-hosted Docker Dify instance (
                 <code className="rounded bg-white px-1">docker compose up -d</code>).
               </li>
               <li>
-                In Dify Studio, click <strong>Import DSL file</strong> and upload the YAML.
+                In Dify Studio, choose <strong>Import DSL file</strong> and upload the YAML.
               </li>
               <li>
-                In Dify Model Providers, paste your free Google Gemini key and select{" "}
+                In Dify Model Providers, configure your Google Gemini key and select{" "}
                 <code className="rounded bg-white px-1">gemini-3.8-flash</code>.
               </li>
             </ol>
@@ -288,21 +288,22 @@ export function DifyBlueprintTab() {
 
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="mb-1 text-xs font-bold uppercase tracking-wider text-purple-700">
-              Step 3 · Optional Local Ollama (₹0 Offline)
+              Step 3 · Self-Hosted Ollama (Optional)
             </div>
             <ol className="list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-700">
               <li>
-                Install Ollama locally and run:{" "}
+                Install Ollama locally and pull a model:{" "}
                 <code className="rounded bg-white px-1">ollama pull llama3.2</code>.
               </li>
               <li>
-                Ensure Ollama runs at{" "}
+                Ensure the Ollama daemon is listening at{" "}
                 <code className="rounded bg-white px-1">http://localhost:11434</code>.
               </li>
               <li>
-                For local Docker Dify calling this Next.js Credit Bureau endpoint, keep{" "}
-                <code className="rounded bg-white px-1">http://host.docker.internal:3000/api/credit-bureau</code>{" "}
-                in the workflow env variable.
+                For Docker Dify calling this Next.js Credit Bureau endpoint, point{" "}
+                <code className="rounded bg-white px-1">CREDIT_BUREAU_BASE_URL</code> to{" "}
+                <code className="rounded bg-white px-1">http://host.docker.internal:3000</code> or
+                your deployed domain.
               </li>
             </ol>
           </div>

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "FinFlow AI — Zero-Cost Loan Application Processing System",
+  title: "FinFlow AI — Loan Application Processing Platform",
   description:
-    "End-to-End 7-Stage AI Loan Underwriting & Dify Workflow Blueprint (₹0 Free Stack: Next.js, Gemini Free Tier / Ollama / Offline Demo Mode)",
+    "Enterprise 7-Stage AI Loan Underwriting Platform & Dify Workflow Orchestration (Next.js, Google Gemini, Ollama, Deterministic Fallback)",
 };
 
 export default function RootLayout({
