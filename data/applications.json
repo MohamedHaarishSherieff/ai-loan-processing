@@ -1,0 +1,1045 @@
+{
+  "applications": [
+    {
+      "id": "LN-2026-1005",
+      "created_at": "2026-12-05T08:30:00.000Z",
+      "updated_at": "2026-12-05T08:30:00.000Z",
+      "status": "NEWLY_SUBMITTED",
+      "mode_used": "offline",
+      "full_name": "Arjun Iyer",
+      "email": "arjun.iyer@example.in",
+      "phone": "+91 98409 22190",
+      "pan_id_number": "EFGHI5678K",
+      "requested_amount": 450000,
+      "tenure_months": 36,
+      "loan_purpose": "Electric Two-Wheeler & Home Office Setup",
+      "raw_documents_text": "--- DOCUMENT 1: PAN CARD ---\nName: Arjun Iyer\nPAN: EFGHI5678K\n\n--- DOCUMENT 2: SALARY SLIP ---\nEmployer: Zoho Corporation Pvt Ltd (Chennai)\nNet Monthly Take-Home Income: ₹96,000\nExisting Monthly EMI: ₹8,500\n\n--- DOCUMENT 3: BANK STATEMENT SUMMARY ---\nBank: ICICI Bank | 6-Month Bank Statement Attached\nAverage Monthly Balance: ₹1,85,000 | Consistent salary credits.",
+      "pipeline_trace": [
+        {
+          "stage_number": 1,
+          "stage_key": "application_intake",
+          "stage_name": "Application Intake",
+          "dify_node_type": "Start",
+          "status": "completed",
+          "execution_ms": 5,
+          "started_at": "2026-12-05T08:30:00.000Z",
+          "completed_at": "2026-12-05T08:30:00.005Z",
+          "provider_used": "portal-intake",
+          "input_payload": {
+            "full_name": "Arjun Iyer",
+            "pan_id_number": "EFGHI5678K",
+            "requested_amount": 450000,
+            "tenure_months": 36
+          },
+          "output_payload": {
+            "accepted": true,
+            "queued_for_ai_pipeline": true
+          }
+        },
+        {
+          "stage_number": 2,
+          "stage_key": "document_extraction",
+          "stage_name": "Document Extraction",
+          "dify_node_type": "LLM",
+          "status": "pending",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T08:30:00.005Z",
+          "input_payload": {
+            "queued": true
+          },
+          "output_payload": null
+        },
+        {
+          "stage_number": 3,
+          "stage_key": "kyc_checklist",
+          "stage_name": "KYC Checklist & Validation",
+          "dify_node_type": "Code + IF/ELSE",
+          "status": "pending",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T08:30:00.005Z",
+          "input_payload": {},
+          "output_payload": null
+        },
+        {
+          "stage_number": 4,
+          "stage_key": "credit_retrieval",
+          "stage_name": "Credit Data Retrieval",
+          "dify_node_type": "HTTP Request",
+          "status": "pending",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T08:30:00.005Z",
+          "input_payload": {},
+          "output_payload": null
+        },
+        {
+          "stage_number": 5,
+          "stage_key": "risk_assessment",
+          "stage_name": "Risk Assessment & Memo",
+          "dify_node_type": "LLM",
+          "status": "pending",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T08:30:00.005Z",
+          "input_payload": {},
+          "output_payload": null
+        },
+        {
+          "stage_number": 6,
+          "stage_key": "human_approval",
+          "stage_name": "Human Underwriter Approval",
+          "dify_node_type": "Human Input",
+          "status": "pending",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T08:30:00.005Z",
+          "input_payload": {},
+          "output_payload": null
+        },
+        {
+          "stage_number": 7,
+          "stage_key": "applicant_notification",
+          "stage_name": "Applicant Notification",
+          "dify_node_type": "Output / End",
+          "status": "pending",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T08:30:00.005Z",
+          "input_payload": {},
+          "output_payload": null
+        }
+      ]
+    },
+    {
+      "id": "LN-2026-1004",
+      "created_at": "2026-12-05T06:45:00.000Z",
+      "updated_at": "2026-12-05T06:45:01.000Z",
+      "status": "REJECTED_INCOMPLETE_KYC",
+      "mode_used": "offline",
+      "full_name": "Neha Kulkarni",
+      "email": "neha.kulkarni@example.in",
+      "phone": "+91 98802 34119",
+      "pan_id_number": "MNOPQ6789R",
+      "requested_amount": 400000,
+      "tenure_months": 24,
+      "loan_purpose": "Studio Equipment Purchase",
+      "raw_documents_text": "PAN Card: MNOPQ6789R | Name: Neha Kulkarni\nNote: Freelance designer. No formal salary slip or bank statement uploaded yet.",
+      "extracted_data": {
+        "applicant_name": "Neha Kulkarni",
+        "id_number": "MNOPQ6789R",
+        "employer_name": "Self-Employed / Independent",
+        "monthly_income": 0,
+        "existing_monthly_emi": 0,
+        "has_id_proof": true,
+        "has_income_proof": false,
+        "has_bank_statement": false,
+        "extraction_confidence": 0.81,
+        "extraction_notes": "Missing salary slip / ITR and missing 6-month bank statement."
+      },
+      "kyc_result": {
+        "is_kyc_complete": false,
+        "branch_taken": "INCOMPLETE_KYC",
+        "missing_items": [
+          "Verifiable Income Proof (Latest Salary Slips / ITR)",
+          "6-Month Bank Account Statement",
+          "Positive Verifiable Monthly Income (> ₹0)"
+        ],
+        "checks": {
+          "has_id_proof": true,
+          "has_income_proof": false,
+          "has_bank_statement": false,
+          "positive_monthly_income": false
+        },
+        "evaluated_at": "2026-12-05T09:01:25.591Z"
+      },
+      "notification": {
+        "id": "NTF-100401",
+        "application_id": "LN-2026-1004",
+        "to_email": "neha.kulkarni@example.in",
+        "to_name": "Neha Kulkarni",
+        "subject": "[Action Required] Incomplete KYC Documents — Loan Application LN-2026-1004",
+        "body": "Dear Neha Kulkarni,\n\nThank you for submitting your loan application (LN-2026-1004) for ₹4,00,000 towards Studio Equipment Purchase.\n\nDuring our automated Stage 3 KYC & Completeness Verification, we could not proceed to credit underwriting because the following mandatory document(s) or income details were missing or unverifiable:\n\n  1. Verifiable Income Proof (Latest Salary Slips / ITR)\n  2. 6-Month Bank Account Statement\n  3. Positive Verifiable Monthly Income (> ₹0)\n\nNext Steps:\nPlease re-submit your application with complete, legible copies of your Government ID (PAN/Aadhaar), latest 3-month Salary Slips (or ITR), and 6-month Bank Statement.\n\nWarm regards,\nFinFlow AI Automated Underwriting Desk",
+        "decision_type": "INCOMPLETE_KYC",
+        "sent_at": "2026-12-05T06:45:01.000Z",
+        "mode_used": "offline"
+      },
+      "pipeline_trace": [
+        {
+          "stage_number": 1,
+          "stage_key": "application_intake",
+          "stage_name": "Application Intake",
+          "dify_node_type": "Start",
+          "status": "completed",
+          "execution_ms": 6,
+          "started_at": "2026-12-05T06:45:00.000Z",
+          "completed_at": "2026-12-05T06:45:00.006Z",
+          "provider_used": "portal-intake",
+          "input_payload": {
+            "full_name": "Neha Kulkarni",
+            "requested_amount": 400000
+          },
+          "output_payload": {
+            "accepted": true,
+            "application_id": "LN-2026-1004"
+          }
+        },
+        {
+          "stage_number": 2,
+          "stage_key": "document_extraction",
+          "stage_name": "Document Extraction",
+          "dify_node_type": "LLM",
+          "status": "completed",
+          "execution_ms": 35,
+          "started_at": "2026-12-05T06:45:00.009Z",
+          "completed_at": "2026-12-05T06:45:00.044Z",
+          "provider_used": "offline-deterministic-parser",
+          "input_payload": {
+            "pan_id_number": "MNOPQ6789R"
+          },
+          "output_payload": {
+            "applicant_name": "Neha Kulkarni",
+            "id_number": "MNOPQ6789R",
+            "employer_name": "Self-Employed / Independent",
+            "monthly_income": 0,
+            "existing_monthly_emi": 0,
+            "has_id_proof": true,
+            "has_income_proof": false,
+            "has_bank_statement": false,
+            "extraction_confidence": 0.81,
+            "extraction_notes": "Missing salary slip / ITR and missing 6-month bank statement."
+          }
+        },
+        {
+          "stage_number": 3,
+          "stage_key": "kyc_checklist",
+          "stage_name": "KYC Checklist & Validation",
+          "dify_node_type": "Code + IF/ELSE",
+          "status": "completed",
+          "execution_ms": 5,
+          "started_at": "2026-12-05T06:45:00.046Z",
+          "completed_at": "2026-12-05T06:45:00.051Z",
+          "provider_used": "deterministic-kyc-validator",
+          "branch_label": "INCOMPLETE_KYC",
+          "input_payload": {
+            "has_id_proof": true,
+            "has_income_proof": false,
+            "has_bank_statement": false
+          },
+          "output_payload": {
+            "is_kyc_complete": false,
+            "branch_taken": "INCOMPLETE_KYC",
+            "missing_items": [
+              "Verifiable Income Proof (Latest Salary Slips / ITR)",
+              "6-Month Bank Account Statement",
+              "Positive Verifiable Monthly Income (> ₹0)"
+            ],
+            "checks": {
+              "has_id_proof": true,
+              "has_income_proof": false,
+              "has_bank_statement": false,
+              "positive_monthly_income": false
+            },
+            "evaluated_at": "2026-12-05T09:01:25.591Z"
+          }
+        },
+        {
+          "stage_number": 4,
+          "stage_key": "credit_retrieval",
+          "stage_name": "Credit Data Retrieval",
+          "dify_node_type": "HTTP Request",
+          "status": "skipped",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T06:45:00.052Z",
+          "branch_label": "SKIPPED (Incomplete KYC Branch)",
+          "input_payload": {
+            "reason": "KYC incomplete; credit bureau call skipped."
+          },
+          "output_payload": null
+        },
+        {
+          "stage_number": 5,
+          "stage_key": "risk_assessment",
+          "stage_name": "Risk Assessment & Memo",
+          "dify_node_type": "LLM",
+          "status": "skipped",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T06:45:00.052Z",
+          "branch_label": "SKIPPED (Incomplete KYC Branch)",
+          "input_payload": {
+            "reason": "KYC incomplete; risk scoring skipped."
+          },
+          "output_payload": null
+        },
+        {
+          "stage_number": 6,
+          "stage_key": "human_approval",
+          "stage_name": "Human Underwriter Approval",
+          "dify_node_type": "Human Input",
+          "status": "skipped",
+          "execution_ms": 0,
+          "started_at": "2026-12-05T06:45:00.052Z",
+          "branch_label": "SKIPPED (Auto-Routed to Applicant Notification)",
+          "input_payload": {
+            "reason": "Auto-rejected at Stage 3 KYC gate."
+          },
+          "output_payload": null
+        },
+        {
+          "stage_number": 7,
+          "stage_key": "applicant_notification",
+          "stage_name": "Applicant Notification",
+          "dify_node_type": "Output / End",
+          "status": "completed",
+          "execution_ms": 14,
+          "started_at": "2026-12-05T06:45:00.055Z",
+          "completed_at": "2026-12-05T06:45:01.000Z",
+          "provider_used": "offline-template-generator",
+          "input_payload": {
+            "decision_type": "INCOMPLETE_KYC",
+            "missing_items": [
+              "Verifiable Income Proof (Latest Salary Slips / ITR)",
+              "6-Month Bank Account Statement",
+              "Positive Verifiable Monthly Income (> ₹0)"
+            ]
+          },
+          "output_payload": {
+            "id": "NTF-100401",
+            "application_id": "LN-2026-1004",
+            "to_email": "neha.kulkarni@example.in",
+            "to_name": "Neha Kulkarni",
+            "subject": "[Action Required] Incomplete KYC Documents — Loan Application LN-2026-1004",
+            "body": "Dear Neha Kulkarni,\n\nThank you for submitting your loan application (LN-2026-1004) for ₹4,00,000 towards Studio Equipment Purchase.\n\nDuring our automated Stage 3 KYC & Completeness Verification, we could not proceed to credit underwriting because the following mandatory document(s) or income details were missing or unverifiable:\n\n  1. Verifiable Income Proof (Latest Salary Slips / ITR)\n  2. 6-Month Bank Account Statement\n  3. Positive Verifiable Monthly Income (> ₹0)\n\nNext Steps:\nPlease re-submit your application with complete, legible copies of your Government ID (PAN/Aadhaar), latest 3-month Salary Slips (or ITR), and 6-month Bank Statement.\n\nWarm regards,\nFinFlow AI Automated Underwriting Desk",
+            "decision_type": "INCOMPLETE_KYC",
+            "sent_at": "2026-12-05T06:45:01.000Z",
+            "mode_used": "offline"
+          }
+        }
+      ]
+    },
+    {
+      "id": "LN-2026-1003",
+      "created_at": "2026-12-04T14:10:00.000Z",
+      "updated_at": "2026-12-04T14:10:02.000Z",
+      "status": "HIGH_RISK_FLAGGED",
+      "mode_used": "offline",
+      "full_name": "Siddharth Mehta",
+      "email": "siddharth.mehta@example.in",
+      "phone": "+91 97123 66701",
+      "pan_id_number": "DEFGH4567J",
+      "requested_amount": 1200000,
+      "tenure_months": 36,
+      "loan_purpose": "Personal Consolidation",
+      "raw_documents_text": "PAN Card: DEFGH4567J | Name: Siddharth Mehta\nSalary Slip: Employer: Orbit Supply Chain Pvt Ltd | Net Monthly Income: ₹58,000 | Existing Monthly EMI: ₹29,500\nBank Statement: Kotak Mahindra Bank 6-month Statement Attached, Avg Balance ₹18,500",
+      "extracted_data": {
+        "applicant_name": "Siddharth Mehta",
+        "id_number": "DEFGH4567J",
+        "employer_name": "Orbit Supply Chain Pvt Ltd",
+        "monthly_income": 58000,
+        "existing_monthly_emi": 29500,
+        "has_id_proof": true,
+        "has_income_proof": true,
+        "has_bank_statement": true,
+        "extraction_confidence": 0.93,
+        "extraction_notes": "Complete KYC docs, elevated existing debt obligations detected."
+      },
+      "kyc_result": {
+        "is_kyc_complete": true,
+        "branch_taken": "COMPLETE_KYC",
+        "missing_items": [],
+        "checks": {
+          "has_id_proof": true,
+          "has_income_proof": true,
+          "has_bank_statement": true,
+          "positive_monthly_income": true
+        },
+        "evaluated_at": "2026-12-05T09:01:25.590Z"
+      },
+      "credit_data": {
+        "id_number": "DEFGH4567J",
+        "credit_score": 562,
+        "credit_utilization_pct": 82,
+        "active_loans_count": 5,
+        "past_defaults": true,
+        "bureau_status": "HIGH_RISK_OVERLEVERAGED",
+        "fetched_at": "2026-12-05T09:01:25.590Z",
+        "endpoint": "/api/credit-bureau?id=DEFGH4567J"
+      },
+      "risk_assessment": {
+        "dti_ratio_pct": 122.8,
+        "proposed_emi": 41745,
+        "total_monthly_obligations": 71245,
+        "risk_level": "HIGH",
+        "recommended_decision": "REJECT",
+        "max_eligible_amount": 0,
+        "underwriting_memo": [
+          "Repayment & DTI Capacity: Net monthly income of ₹58,000 with ₹29,500 existing EMIs plus proposed EMI of ₹41,745 yields a 122.8% Debt-to-Income ratio (policy threshold: ≤50%).",
+          "Credit Bureau Profile: PAN DEFGH4567J returned score 562/850 (HIGH_RISK_OVERLEVERAGED), 82% credit utilization, 5 active tradeline(s), and past delinquency/default flag(s) detected.",
+          "Underwriting Recommendation: HIGH risk alert for ₹12,00,000 (Personal Consolidation). Requested amount exceeds safe affordability ceiling (₹0); recommended for rejection or steep downsizing."
+        ],
+        "suggested_interest_rate_pct": 15.25
+      },
+      "pipeline_trace": [
+        {
+          "stage_number": 1,
+          "stage_key": "application_intake",
+          "stage_name": "Application Intake",
+          "dify_node_type": "Start",
+          "status": "completed",
+          "execution_ms": 6,
+          "started_at": "2026-12-04T14:10:00.000Z",
+          "completed_at": "2026-12-04T14:10:00.006Z",
+          "provider_used": "portal-intake",
+          "input_payload": {
+            "full_name": "Siddharth Mehta",
+            "requested_amount": 1200000,
+            "tenure_months": 36
+          },
+          "output_payload": {
+            "accepted": true,
+            "application_id": "LN-2026-1003"
+          }
+        },
+        {
+          "stage_number": 2,
+          "stage_key": "document_extraction",
+          "stage_name": "Document Extraction",
+          "dify_node_type": "LLM",
+          "status": "completed",
+          "execution_ms": 41,
+          "started_at": "2026-12-04T14:10:00.008Z",
+          "completed_at": "2026-12-04T14:10:00.049Z",
+          "provider_used": "offline-deterministic-parser",
+          "input_payload": {
+            "pan_id_number": "DEFGH4567J"
+          },
+          "output_payload": {
+            "applicant_name": "Siddharth Mehta",
+            "id_number": "DEFGH4567J",
+            "employer_name": "Orbit Supply Chain Pvt Ltd",
+            "monthly_income": 58000,
+            "existing_monthly_emi": 29500,
+            "has_id_proof": true,
+            "has_income_proof": true,
+            "has_bank_statement": true,
+            "extraction_confidence": 0.93,
+            "extraction_notes": "Complete KYC docs, elevated existing debt obligations detected."
+          }
+        },
+        {
+          "stage_number": 3,
+          "stage_key": "kyc_checklist",
+          "stage_name": "KYC Checklist & Validation",
+          "dify_node_type": "Code + IF/ELSE",
+          "status": "completed",
+          "execution_ms": 5,
+          "started_at": "2026-12-04T14:10:00.052Z",
+          "completed_at": "2026-12-04T14:10:00.057Z",
+          "provider_used": "deterministic-kyc-validator",
+          "branch_label": "COMPLETE_KYC",
+          "input_payload": {
+            "has_id_proof": true,
+            "has_income_proof": true,
+            "has_bank_statement": true
+          },
+          "output_payload": {
+            "is_kyc_complete": true,
+            "branch_taken": "COMPLETE_KYC",
+            "missing_items": [],
+            "checks": {
+              "has_id_proof": true,
+              "has_income_proof": true,
+              "has_bank_statement": true,
+              "positive_monthly_income": true
+            },
+            "evaluated_at": "2026-12-05T09:01:25.590Z"
+          }
+        },
+        {
+          "stage_number": 4,
+          "stage_key": "credit_retrieval",
+          "stage_name": "Credit Data Retrieval",
+          "dify_node_type": "HTTP Request",
+          "status": "completed",
+          "execution_ms": 18,
+          "started_at": "2026-12-04T14:10:00.060Z",
+          "completed_at": "2026-12-04T14:10:00.078Z",
+          "provider_used": "GET /api/credit-bureau?id=DEFGH4567J",
+          "input_payload": {
+            "id_number": "DEFGH4567J"
+          },
+          "output_payload": {
+            "id_number": "DEFGH4567J",
+            "credit_score": 562,
+            "credit_utilization_pct": 82,
+            "active_loans_count": 5,
+            "past_defaults": true,
+            "bureau_status": "HIGH_RISK_OVERLEVERAGED",
+            "fetched_at": "2026-12-05T09:01:25.590Z",
+            "endpoint": "/api/credit-bureau?id=DEFGH4567J"
+          }
+        },
+        {
+          "stage_number": 5,
+          "stage_key": "risk_assessment",
+          "stage_name": "Risk Assessment & Memo",
+          "dify_node_type": "LLM",
+          "status": "completed",
+          "execution_ms": 31,
+          "started_at": "2026-12-04T14:10:00.080Z",
+          "completed_at": "2026-12-04T14:10:00.111Z",
+          "provider_used": "offline-risk-engine",
+          "input_payload": {
+            "monthly_income": 58000,
+            "credit_score": 562,
+            "requested_amount": 1200000
+          },
+          "output_payload": {
+            "dti_ratio_pct": 122.8,
+            "proposed_emi": 41745,
+            "total_monthly_obligations": 71245,
+            "risk_level": "HIGH",
+            "recommended_decision": "REJECT",
+            "max_eligible_amount": 0,
+            "underwriting_memo": [
+              "Repayment & DTI Capacity: Net monthly income of ₹58,000 with ₹29,500 existing EMIs plus proposed EMI of ₹41,745 yields a 122.8% Debt-to-Income ratio (policy threshold: ≤50%).",
+              "Credit Bureau Profile: PAN DEFGH4567J returned score 562/850 (HIGH_RISK_OVERLEVERAGED), 82% credit utilization, 5 active tradeline(s), and past delinquency/default flag(s) detected.",
+              "Underwriting Recommendation: HIGH risk alert for ₹12,00,000 (Personal Consolidation). Requested amount exceeds safe affordability ceiling (₹0); recommended for rejection or steep downsizing."
+            ],
+            "suggested_interest_rate_pct": 15.25
+          }
+        },
+        {
+          "stage_number": 6,
+          "stage_key": "human_approval",
+          "stage_name": "Human Underwriter Approval",
+          "dify_node_type": "Human Input",
+          "status": "waiting_human",
+          "execution_ms": 0,
+          "started_at": "2026-12-04T14:10:00.114Z",
+          "provider_used": "hitl-underwriter-workbench",
+          "branch_label": "PAUSED — HIGH RISK ALERT",
+          "input_payload": {
+            "ai_recommendation": "REJECT",
+            "risk_level": "HIGH",
+            "dti_ratio_pct": 122.8
+          },
+          "output_payload": null
+        },
+        {
+          "stage_number": 7,
+          "stage_key": "applicant_notification",
+          "stage_name": "Applicant Notification",
+          "dify_node_type": "Output / End",
+          "status": "pending",
+          "execution_ms": 0,
+          "started_at": "2026-12-04T14:10:00.114Z",
+          "input_payload": {
+            "waiting_for": "Stage 6 Human Underwriter decision"
+          },
+          "output_payload": null
+        }
+      ]
+    },
+    {
+      "id": "LN-2026-1002",
+      "created_at": "2026-12-04T09:30:00.000Z",
+      "updated_at": "2026-12-04T09:30:02.000Z",
+      "status": "PENDING_HUMAN_APPROVAL",
+      "mode_used": "offline",
+      "full_name": "Rohan Verma",
+      "email": "rohan.verma@example.in",
+      "phone": "+91 99001 77823",
+      "pan_id_number": "CDEFG3456H",
+      "requested_amount": 750000,
+      "tenure_months": 48,
+      "loan_purpose": "Higher Education Tuition",
+      "raw_documents_text": "PAN Card: CDEFG3456H | Name: Rohan Verma\nSalary Slip: Employer: Wipro Enterprises Ltd | Net Monthly Income: ₹88,000 | Existing Monthly EMI: ₹14,500\nBank Statement: SBI 6-month Statement Attached, Avg Monthly Balance ₹1,04,000",
+      "extracted_data": {
+        "applicant_name": "Rohan Verma",
+        "id_number": "CDEFG3456H",
+        "employer_name": "Wipro Enterprises Ltd",
+        "monthly_income": 88000,
+        "existing_monthly_emi": 14500,
+        "has_id_proof": true,
+        "has_income_proof": true,
+        "has_bank_statement": true,
+        "extraction_confidence": 0.94,
+        "extraction_notes": "Complete KYC package extracted."
+      },
+      "kyc_result": {
+        "is_kyc_complete": true,
+        "branch_taken": "COMPLETE_KYC",
+        "missing_items": [],
+        "checks": {
+          "has_id_proof": true,
+          "has_income_proof": true,
+          "has_bank_statement": true,
+          "positive_monthly_income": true
+        },
+        "evaluated_at": "2026-12-05T09:01:25.589Z"
+      },
+      "credit_data": {
+        "id_number": "CDEFG3456H",
+        "credit_score": 698,
+        "credit_utilization_pct": 41,
+        "active_loans_count": 2,
+        "past_defaults": false,
+        "bureau_status": "ACTIVE_MODERATE",
+        "fetched_at": "2026-12-05T09:01:25.589Z",
+        "endpoint": "/api/credit-bureau?id=CDEFG3456H"
+      },
+      "risk_assessment": {
+        "dti_ratio_pct": 39,
+        "proposed_emi": 19843,
+        "total_monthly_obligations": 34343,
+        "risk_level": "MEDIUM",
+        "recommended_decision": "APPROVE",
+        "max_eligible_amount": 1115000,
+        "underwriting_memo": [
+          "Repayment & DTI Capacity: Net monthly income of ₹88,000 with ₹14,500 existing EMIs plus proposed EMI of ₹19,843 yields a 39% Debt-to-Income ratio (policy threshold: ≤50%).",
+          "Credit Bureau Profile: PAN CDEFG3456H returned score 698/850 (ACTIVE_MODERATE), 41% credit utilization, 2 active tradeline(s), and zero past defaults.",
+          "Underwriting Recommendation: MEDIUM risk for ₹7,50,000 (Higher Education Tuition, 48m @ 12.25% p.a.). Eligible ceiling is ₹11,15,000; recommended for human underwriter approval."
+        ],
+        "suggested_interest_rate_pct": 12.25
+      },
+      "pipeline_trace": [
+        {
+          "stage_number": 1,
+          "stage_key": "application_intake",
+          "stage_name": "Application Intake",
+          "dify_node_type": "Start",
+          "status": "completed",
+          "execution_ms": 7,
+          "started_at": "2026-12-04T09:30:00.000Z",
+          "completed_at": "2026-12-04T09:30:00.007Z",
+          "provider_used": "portal-intake",
+          "input_payload": {
+            "full_name": "Rohan Verma",
+            "requested_amount": 750000,
+            "tenure_months": 48
+          },
+          "output_payload": {
+            "accepted": true,
+            "application_id": "LN-2026-1002"
+          }
+        },
+        {
+          "stage_number": 2,
+          "stage_key": "document_extraction",
+          "stage_name": "Document Extraction",
+          "dify_node_type": "LLM",
+          "status": "completed",
+          "execution_ms": 39,
+          "started_at": "2026-12-04T09:30:00.010Z",
+          "completed_at": "2026-12-04T09:30:00.049Z",
+          "provider_used": "offline-deterministic-parser",
+          "input_payload": {
+            "pan_id_number": "CDEFG3456H"
+          },
+          "output_payload": {
+            "applicant_name": "Rohan Verma",
+            "id_number": "CDEFG3456H",
+            "employer_name": "Wipro Enterprises Ltd",
+            "monthly_income": 88000,
+            "existing_monthly_emi": 14500,
+            "has_id_proof": true,
+            "has_income_proof": true,
+            "has_bank_statement": true,
+            "extraction_confidence": 0.94,
+            "extraction_notes": "Complete KYC package extracted."
+          }
+        },
+        {
+          "stage_number": 3,
+          "stage_key": "kyc_checklist",
+          "stage_name": "KYC Checklist & Validation",
+          "dify_node_type": "Code + IF/ELSE",
+          "status": "completed",
+          "execution_ms": 5,
+          "started_at": "2026-12-04T09:30:00.052Z",
+          "completed_at": "2026-12-04T09:30:00.057Z",
+          "provider_used": "deterministic-kyc-validator",
+          "branch_label": "COMPLETE_KYC",
+          "input_payload": {
+            "has_id_proof": true,
+            "has_income_proof": true,
+            "has_bank_statement": true
+          },
+          "output_payload": {
+            "is_kyc_complete": true,
+            "branch_taken": "COMPLETE_KYC",
+            "missing_items": [],
+            "checks": {
+              "has_id_proof": true,
+              "has_income_proof": true,
+              "has_bank_statement": true,
+              "positive_monthly_income": true
+            },
+            "evaluated_at": "2026-12-05T09:01:25.589Z"
+          }
+        },
+        {
+          "stage_number": 4,
+          "stage_key": "credit_retrieval",
+          "stage_name": "Credit Data Retrieval",
+          "dify_node_type": "HTTP Request",
+          "status": "completed",
+          "execution_ms": 17,
+          "started_at": "2026-12-04T09:30:00.060Z",
+          "completed_at": "2026-12-04T09:30:00.077Z",
+          "provider_used": "GET /api/credit-bureau?id=CDEFG3456H",
+          "input_payload": {
+            "id_number": "CDEFG3456H"
+          },
+          "output_payload": {
+            "id_number": "CDEFG3456H",
+            "credit_score": 698,
+            "credit_utilization_pct": 41,
+            "active_loans_count": 2,
+            "past_defaults": false,
+            "bureau_status": "ACTIVE_MODERATE",
+            "fetched_at": "2026-12-05T09:01:25.589Z",
+            "endpoint": "/api/credit-bureau?id=CDEFG3456H"
+          }
+        },
+        {
+          "stage_number": 5,
+          "stage_key": "risk_assessment",
+          "stage_name": "Risk Assessment & Memo",
+          "dify_node_type": "LLM",
+          "status": "completed",
+          "execution_ms": 28,
+          "started_at": "2026-12-04T09:30:00.080Z",
+          "completed_at": "2026-12-04T09:30:00.108Z",
+          "provider_used": "offline-risk-engine",
+          "input_payload": {
+            "monthly_income": 88000,
+            "credit_score": 698,
+            "requested_amount": 750000
+          },
+          "output_payload": {
+            "dti_ratio_pct": 39,
+            "proposed_emi": 19843,
+            "total_monthly_obligations": 34343,
+            "risk_level": "MEDIUM",
+            "recommended_decision": "APPROVE",
+            "max_eligible_amount": 1115000,
+            "underwriting_memo": [
+              "Repayment & DTI Capacity: Net monthly income of ₹88,000 with ₹14,500 existing EMIs plus proposed EMI of ₹19,843 yields a 39% Debt-to-Income ratio (policy threshold: ≤50%).",
+              "Credit Bureau Profile: PAN CDEFG3456H returned score 698/850 (ACTIVE_MODERATE), 41% credit utilization, 2 active tradeline(s), and zero past defaults.",
+              "Underwriting Recommendation: MEDIUM risk for ₹7,50,000 (Higher Education Tuition, 48m @ 12.25% p.a.). Eligible ceiling is ₹11,15,000; recommended for human underwriter approval."
+            ],
+            "suggested_interest_rate_pct": 12.25
+          }
+        },
+        {
+          "stage_number": 6,
+          "stage_key": "human_approval",
+          "stage_name": "Human Underwriter Approval",
+          "dify_node_type": "Human Input",
+          "status": "waiting_human",
+          "execution_ms": 0,
+          "started_at": "2026-12-04T09:30:00.110Z",
+          "provider_used": "hitl-underwriter-workbench",
+          "branch_label": "PAUSED — AWAITING OFFICER",
+          "input_payload": {
+            "ai_recommendation": "APPROVE",
+            "risk_level": "MEDIUM"
+          },
+          "output_payload": null
+        },
+        {
+          "stage_number": 7,
+          "stage_key": "applicant_notification",
+          "stage_name": "Applicant Notification",
+          "dify_node_type": "Output / End",
+          "status": "pending",
+          "execution_ms": 0,
+          "started_at": "2026-12-04T09:30:00.110Z",
+          "input_payload": {
+            "waiting_for": "Stage 6 Human Underwriter decision"
+          },
+          "output_payload": null
+        }
+      ]
+    },
+    {
+      "id": "LN-2026-1001",
+      "created_at": "2026-12-03T10:15:00.000Z",
+      "updated_at": "2026-12-03T11:20:02.000Z",
+      "status": "APPROVED",
+      "mode_used": "offline",
+      "full_name": "Priya Sharma",
+      "email": "priya.sharma@example.in",
+      "phone": "+91 98201 55412",
+      "pan_id_number": "BCDEF2345G",
+      "requested_amount": 600000,
+      "tenure_months": 36,
+      "loan_purpose": "Home Interior & Solar Upgrade",
+      "raw_documents_text": "PAN Card: BCDEF2345G | Name: Priya Sharma\nEmployer: Tata Consultancy Services | Net Monthly Income: ₹1,25,000 | Existing EMI: ₹10,000\nSalary Slip: Last 3 months attached\nBank Statement: HDFC Bank 6-month statement, Avg Balance ₹3,10,000",
+      "extracted_data": {
+        "applicant_name": "Priya Sharma",
+        "id_number": "BCDEF2345G",
+        "employer_name": "Tata Consultancy Services",
+        "monthly_income": 125000,
+        "existing_monthly_emi": 10000,
+        "has_id_proof": true,
+        "has_income_proof": true,
+        "has_bank_statement": true,
+        "extraction_confidence": 0.97,
+        "extraction_notes": "All KYC & income fields verified cleanly."
+      },
+      "kyc_result": {
+        "is_kyc_complete": true,
+        "branch_taken": "COMPLETE_KYC",
+        "missing_items": [],
+        "checks": {
+          "has_id_proof": true,
+          "has_income_proof": true,
+          "has_bank_statement": true,
+          "positive_monthly_income": true
+        },
+        "evaluated_at": "2026-12-05T09:01:25.558Z"
+      },
+      "credit_data": {
+        "id_number": "BCDEF2345G",
+        "credit_score": 765,
+        "credit_utilization_pct": 22,
+        "active_loans_count": 1,
+        "past_defaults": false,
+        "bureau_status": "ACTIVE_GOOD",
+        "fetched_at": "2026-12-05T09:01:25.561Z",
+        "endpoint": "/api/credit-bureau?id=BCDEF2345G"
+      },
+      "risk_assessment": {
+        "dti_ratio_pct": 23.6,
+        "proposed_emi": 19501,
+        "total_monthly_obligations": 29501,
+        "risk_level": "LOW",
+        "recommended_decision": "APPROVE",
+        "max_eligible_amount": 1615000,
+        "underwriting_memo": [
+          "Repayment & DTI Capacity: Net monthly income of ₹1,25,000 with ₹10,000 existing EMIs plus proposed EMI of ₹19,501 yields a 23.6% Debt-to-Income ratio (policy threshold: ≤50%).",
+          "Credit Bureau Profile: PAN BCDEF2345G returned score 765/850 (ACTIVE_GOOD), 22% credit utilization, 1 active tradeline(s), and zero past defaults.",
+          "Underwriting Recommendation: LOW risk for ₹6,00,000 (Home Interior & Solar Upgrade, 36m @ 10.5% p.a.). Eligible ceiling is ₹16,15,000; recommended for human underwriter approval."
+        ],
+        "suggested_interest_rate_pct": 10.5
+      },
+      "human_review": {
+        "decision": "APPROVE",
+        "underwriter_notes": "Strong 765 bureau score, stable TCS tenure, and healthy 23.6% DTI. Approved at standard prime rate.",
+        "reviewer_name": "Priya Nair (Lead Underwriter)",
+        "reviewed_at": "2026-12-03T11:20:00.000Z"
+      },
+      "notification": {
+        "id": "NTF-100101",
+        "application_id": "LN-2026-1001",
+        "to_email": "priya.sharma@example.in",
+        "to_name": "Priya Sharma",
+        "subject": "Loan Approved! Sanction Letter for Application LN-2026-1001",
+        "body": "Dear Priya Sharma,\n\nCongratulations! Following AI risk assessment and final human underwriter review, your loan application (LN-2026-1001) has been APPROVED.\n\nSanctioned Loan Terms:\n• Sanctioned Amount: ₹6,00,000\n• Loan Purpose: Home Interior & Solar Upgrade\n• Tenure: 36 Months\n• Interest Rate: 10.5% p.a. (Reducing Balance)\n• Estimated Monthly EMI: ₹19,501\n\nUnderwriter Remarks:\n\"Strong 765 bureau score, stable TCS tenure, and healthy 23.6% DTI. Approved at standard prime rate.\"\n\nDisbursement will be initiated to your verified bank account within 24 business hours upon e-mandate confirmation.\n\nWarm regards,\nPriya Nair (Lead Underwriter)\nFinFlow AI Underwriting Team",
+        "decision_type": "APPROVED",
+        "sent_at": "2026-12-03T11:20:02.000Z",
+        "mode_used": "offline"
+      },
+      "pipeline_trace": [
+        {
+          "stage_number": 1,
+          "stage_key": "application_intake",
+          "stage_name": "Application Intake",
+          "dify_node_type": "Start",
+          "status": "completed",
+          "execution_ms": 8,
+          "started_at": "2026-12-03T10:15:00.000Z",
+          "completed_at": "2026-12-03T10:15:00.008Z",
+          "provider_used": "portal-intake",
+          "input_payload": {
+            "full_name": "Priya Sharma",
+            "requested_amount": 600000,
+            "tenure_months": 36
+          },
+          "output_payload": {
+            "accepted": true,
+            "application_id": "LN-2026-1001"
+          }
+        },
+        {
+          "stage_number": 2,
+          "stage_key": "document_extraction",
+          "stage_name": "Document Extraction",
+          "dify_node_type": "LLM",
+          "status": "completed",
+          "execution_ms": 42,
+          "started_at": "2026-12-03T10:15:00.010Z",
+          "completed_at": "2026-12-03T10:15:00.052Z",
+          "provider_used": "offline-deterministic-parser",
+          "input_payload": {
+            "pan_id_number": "BCDEF2345G"
+          },
+          "output_payload": {
+            "applicant_name": "Priya Sharma",
+            "id_number": "BCDEF2345G",
+            "employer_name": "Tata Consultancy Services",
+            "monthly_income": 125000,
+            "existing_monthly_emi": 10000,
+            "has_id_proof": true,
+            "has_income_proof": true,
+            "has_bank_statement": true,
+            "extraction_confidence": 0.97,
+            "extraction_notes": "All KYC & income fields verified cleanly."
+          }
+        },
+        {
+          "stage_number": 3,
+          "stage_key": "kyc_checklist",
+          "stage_name": "KYC Checklist & Validation",
+          "dify_node_type": "Code + IF/ELSE",
+          "status": "completed",
+          "execution_ms": 6,
+          "started_at": "2026-12-03T10:15:00.055Z",
+          "completed_at": "2026-12-03T10:15:00.061Z",
+          "provider_used": "deterministic-kyc-validator",
+          "branch_label": "COMPLETE_KYC",
+          "input_payload": {
+            "has_id_proof": true,
+            "has_income_proof": true,
+            "has_bank_statement": true
+          },
+          "output_payload": {
+            "is_kyc_complete": true,
+            "branch_taken": "COMPLETE_KYC",
+            "missing_items": [],
+            "checks": {
+              "has_id_proof": true,
+              "has_income_proof": true,
+              "has_bank_statement": true,
+              "positive_monthly_income": true
+            },
+            "evaluated_at": "2026-12-05T09:01:25.558Z"
+          }
+        },
+        {
+          "stage_number": 4,
+          "stage_key": "credit_retrieval",
+          "stage_name": "Credit Data Retrieval",
+          "dify_node_type": "HTTP Request",
+          "status": "completed",
+          "execution_ms": 19,
+          "started_at": "2026-12-03T10:15:00.065Z",
+          "completed_at": "2026-12-03T10:15:00.084Z",
+          "provider_used": "GET /api/credit-bureau?id=BCDEF2345G",
+          "input_payload": {
+            "id_number": "BCDEF2345G"
+          },
+          "output_payload": {
+            "id_number": "BCDEF2345G",
+            "credit_score": 765,
+            "credit_utilization_pct": 22,
+            "active_loans_count": 1,
+            "past_defaults": false,
+            "bureau_status": "ACTIVE_GOOD",
+            "fetched_at": "2026-12-05T09:01:25.561Z",
+            "endpoint": "/api/credit-bureau?id=BCDEF2345G"
+          }
+        },
+        {
+          "stage_number": 5,
+          "stage_key": "risk_assessment",
+          "stage_name": "Risk Assessment & Memo",
+          "dify_node_type": "LLM",
+          "status": "completed",
+          "execution_ms": 34,
+          "started_at": "2026-12-03T10:15:00.090Z",
+          "completed_at": "2026-12-03T10:15:00.124Z",
+          "provider_used": "offline-risk-engine",
+          "input_payload": {
+            "monthly_income": 125000,
+            "credit_score": 765,
+            "requested_amount": 600000
+          },
+          "output_payload": {
+            "dti_ratio_pct": 23.6,
+            "proposed_emi": 19501,
+            "total_monthly_obligations": 29501,
+            "risk_level": "LOW",
+            "recommended_decision": "APPROVE",
+            "max_eligible_amount": 1615000,
+            "underwriting_memo": [
+              "Repayment & DTI Capacity: Net monthly income of ₹1,25,000 with ₹10,000 existing EMIs plus proposed EMI of ₹19,501 yields a 23.6% Debt-to-Income ratio (policy threshold: ≤50%).",
+              "Credit Bureau Profile: PAN BCDEF2345G returned score 765/850 (ACTIVE_GOOD), 22% credit utilization, 1 active tradeline(s), and zero past defaults.",
+              "Underwriting Recommendation: LOW risk for ₹6,00,000 (Home Interior & Solar Upgrade, 36m @ 10.5% p.a.). Eligible ceiling is ₹16,15,000; recommended for human underwriter approval."
+            ],
+            "suggested_interest_rate_pct": 10.5
+          }
+        },
+        {
+          "stage_number": 6,
+          "stage_key": "human_approval",
+          "stage_name": "Human Underwriter Approval",
+          "dify_node_type": "Human Input",
+          "status": "completed",
+          "execution_ms": 15,
+          "started_at": "2026-12-03T10:15:00.130Z",
+          "completed_at": "2026-12-03T11:20:00.000Z",
+          "provider_used": "hitl-underwriter-workbench",
+          "branch_label": "HUMAN_APPROVED",
+          "input_payload": {
+            "ai_recommendation": "APPROVE",
+            "risk_level": "LOW"
+          },
+          "output_payload": {
+            "decision": "APPROVE",
+            "underwriter_notes": "Strong 765 bureau score, stable TCS tenure, and healthy 23.6% DTI. Approved at standard prime rate.",
+            "reviewer_name": "Priya Nair (Lead Underwriter)",
+            "reviewed_at": "2026-12-03T11:20:00.000Z"
+          }
+        },
+        {
+          "stage_number": 7,
+          "stage_key": "applicant_notification",
+          "stage_name": "Applicant Notification",
+          "dify_node_type": "Output / End",
+          "status": "completed",
+          "execution_ms": 16,
+          "started_at": "2026-12-03T11:20:00.000Z",
+          "completed_at": "2026-12-03T11:20:02.000Z",
+          "provider_used": "offline-template-generator",
+          "input_payload": {
+            "decision": "APPROVE"
+          },
+          "output_payload": {
+            "id": "NTF-100101",
+            "application_id": "LN-2026-1001",
+            "to_email": "priya.sharma@example.in",
+            "to_name": "Priya Sharma",
+            "subject": "Loan Approved! Sanction Letter for Application LN-2026-1001",
+            "body": "Dear Priya Sharma,\n\nCongratulations! Following AI risk assessment and final human underwriter review, your loan application (LN-2026-1001) has been APPROVED.\n\nSanctioned Loan Terms:\n• Sanctioned Amount: ₹6,00,000\n• Loan Purpose: Home Interior & Solar Upgrade\n• Tenure: 36 Months\n• Interest Rate: 10.5% p.a. (Reducing Balance)\n• Estimated Monthly EMI: ₹19,501\n\nUnderwriter Remarks:\n\"Strong 765 bureau score, stable TCS tenure, and healthy 23.6% DTI. Approved at standard prime rate.\"\n\nDisbursement will be initiated to your verified bank account within 24 business hours upon e-mandate confirmation.\n\nWarm regards,\nPriya Nair (Lead Underwriter)\nFinFlow AI Underwriting Team",
+            "decision_type": "APPROVED",
+            "sent_at": "2026-12-03T11:20:02.000Z",
+            "mode_used": "offline"
+          }
+        }
+      ]
+    }
+  ],
+  "notifications": [
+    {
+      "id": "NTF-100101",
+      "application_id": "LN-2026-1001",
+      "to_email": "priya.sharma@example.in",
+      "to_name": "Priya Sharma",
+      "subject": "Loan Approved! Sanction Letter for Application LN-2026-1001",
+      "body": "Dear Priya Sharma,\n\nCongratulations! Following AI risk assessment and final human underwriter review, your loan application (LN-2026-1001) has been APPROVED.\n\nSanctioned Loan Terms:\n• Sanctioned Amount: ₹6,00,000\n• Loan Purpose: Home Interior & Solar Upgrade\n• Tenure: 36 Months\n• Interest Rate: 10.5% p.a. (Reducing Balance)\n• Estimated Monthly EMI: ₹19,501\n\nUnderwriter Remarks:\n\"Strong 765 bureau score, stable TCS tenure, and healthy 23.6% DTI. Approved at standard prime rate.\"\n\nDisbursement will be initiated to your verified bank account within 24 business hours upon e-mandate confirmation.\n\nWarm regards,\nPriya Nair (Lead Underwriter)\nFinFlow AI Underwriting Team",
+      "decision_type": "APPROVED",
+      "sent_at": "2026-12-03T11:20:02.000Z",
+      "mode_used": "offline"
+    },
+    {
+      "id": "NTF-100401",
+      "application_id": "LN-2026-1004",
+      "to_email": "neha.kulkarni@example.in",
+      "to_name": "Neha Kulkarni",
+      "subject": "[Action Required] Incomplete KYC Documents — Loan Application LN-2026-1004",
+      "body": "Dear Neha Kulkarni,\n\nThank you for submitting your loan application (LN-2026-1004) for ₹4,00,000 towards Studio Equipment Purchase.\n\nDuring our automated Stage 3 KYC & Completeness Verification, we could not proceed to credit underwriting because the following mandatory document(s) or income details were missing or unverifiable:\n\n  1. Verifiable Income Proof (Latest Salary Slips / ITR)\n  2. 6-Month Bank Account Statement\n  3. Positive Verifiable Monthly Income (> ₹0)\n\nNext Steps:\nPlease re-submit your application with complete, legible copies of your Government ID (PAN/Aadhaar), latest 3-month Salary Slips (or ITR), and 6-month Bank Statement.\n\nWarm regards,\nFinFlow AI Automated Underwriting Desk",
+      "decision_type": "INCOMPLETE_KYC",
+      "sent_at": "2026-12-05T06:45:01.000Z",
+      "mode_used": "offline"
+    }
+  ]
+}
